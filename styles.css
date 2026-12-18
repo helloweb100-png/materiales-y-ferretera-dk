@@ -300,6 +300,33 @@ html.cargando body{overflow:hidden;animation:desbloquea 0s 2.6s forwards}
   html.js:not(.rm) .cat__barra i::after{content:"";position:absolute;inset:0;background:var(--franja);background-size:36px 36px;transform-origin:left;transform:scaleX(clamp(0,var(--p) * 4 - var(--i),1))}
 }
 
+/* ---------- Productos (fotos del cliente) ---------- */
+.prods{background:var(--concreto);padding:5rem 0;overflow:clip}
+.prods::before{content:"";position:absolute;inset:0;background:var(--perforado);opacity:.05;pointer-events:none}
+.prods .contenedor{position:relative;z-index:1}
+.prods h2{margin-bottom:.8rem}
+.prods__grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:2.5rem}
+.prod{display:flex}
+.prod:nth-child(even){--d:.08s}
+.prod__card{display:flex;flex-direction:column;flex:1;min-width:0;margin:0;background:var(--papel);border:2px solid var(--asfalto);box-shadow:0 0 0 var(--naranja);transition:box-shadow .25s var(--ease),translate .25s var(--ease)}
+.prod__foto{aspect-ratio:1;display:grid;place-items:center;padding:.5rem;background:#fff;overflow:hidden}
+.prod__foto img{width:100%;height:100%;object-fit:contain;transition:scale .5s var(--ease)}
+.prod figcaption{display:flex;align-items:flex-start;gap:.5rem;flex:1;padding:.7rem .75rem .8rem;border-top:2px solid var(--asfalto);font:800 1.02rem/1.05 var(--f-tit);letter-spacing:.03em;text-transform:uppercase}
+.prod figcaption::before{content:"";width:8px;height:8px;margin-top:.14em;background:var(--naranja);flex:none}
+.prods__cta{margin-top:2.75rem}
+.prods__cta .btn{margin-bottom:6px}
+@media(hover:hover){
+  .prod__card:hover{box-shadow:6px 6px 0 var(--naranja);translate:-3px -3px}
+  .prod__card:hover .prod__foto img{scale:1.05}
+}
+@media(min-width:860px){
+  .prods{padding:6rem 0}
+  .prods__grid{grid-template-columns:repeat(4,1fr);gap:1.1rem}
+  .prod:nth-child(even){--d:0s}
+  .prod:nth-child(4n+2){--d:.08s}.prod:nth-child(4n+3){--d:.16s}.prod:nth-child(4n+4){--d:.24s}
+  .prod figcaption{font-size:1.15rem;padding:.8rem .9rem .9rem}
+}
+
 /* ---------- Portal ---------- */
 .portal{--p:1;--e:1;--l1:1;--l2:1;--l3:1;--l4:1;height:220vh;background:var(--asfalto)}
 .portal__sticky{position:sticky;top:0;height:100svh;overflow:clip;display:grid;place-items:center}
@@ -598,4 +625,7 @@ html:not(.js) .obra__sticky,html.rm .obra__sticky{position:relative;height:auto;
   .js:not(.hero-listo) .hero-in{opacity:1;translate:none}
   .js:not(.hero-listo) .firme::after{transform:none}
   .cierre.barre .cierre__barrido::before{animation:none}
+  .prod__card,.prod__foto img{transition:none}
+  .prod__card:hover{translate:none}
+  .prod__card:hover .prod__foto img{scale:none}
 }
